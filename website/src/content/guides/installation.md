@@ -31,4 +31,4 @@ This approach is for Linux and Windows suitable.
 Most of the ProteomIQon tools need a param file (in .JSON format) to run. The param file contains all the parameters for the tool. Detailed information about the single parameters can be found in the respective tool documentation. [ProteomIQon Tools](../tools/)
 
 ## Good to know 
-If you want to contribute, for example making your own tool please refer to our [developer informations](../../../../README.md)
+[developer information](https://github.com/CSBiology/ProteomIQon#developer-information) in the README.
