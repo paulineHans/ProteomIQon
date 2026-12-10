@@ -168,6 +168,7 @@
 .beginner-tutorial-content a { color: var(--beginner-pink); }
 .beginner-tutorial-content code { border-radius: 4px; background: color-mix(in srgb, var(--beginner-turquoise) 12%, var(--paper)); color: var(--beginner-blue); }
 .beginner-tutorial-content img { max-width: 100%; height: auto; }
+.beginner-tutorial-content img[src*="ProteomIQon_Beginner_Workflow_clean"] { inline-size: 100%; }
 .beginner-tutorial-content table { width: 100%; min-width: 620px; border-collapse: collapse; }
 .beginner-tutorial-content th { color: var(--beginner-blue); font-size: .78rem; letter-spacing: .04em; text-align: left; text-transform: uppercase; }
 .beginner-tutorial-content th,
@@ -278,7 +279,7 @@
 
 @media (max-width: 900px) {
 	.beginner-tutorial-hero { padding-top: 52px; }
-	.beginner-tutorial-layout { grid-template-columns: 1fr; gap: 30px; }
+	.beginner-tutorial-layout { grid-template-columns: minmax(0, 1fr); gap: 30px; }
 	.beginner-tutorial-sidebar { position: sticky; top: 8px; z-index: 5; padding: 13px 15px; border: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(12px); }
 	.beginner-tutorial-toc nav { max-height: 34vh; }
 	.beginner-tutorial-backlink { margin-top: 14px; }
@@ -290,9 +291,11 @@
 
 @media (max-width: 600px) {
 	.beginner-tutorial { padding-bottom: 56px; }
-	.beginner-tutorial-hero { padding: 42px 0 42px; }
-	.beginner-tutorial-hero h1 { font-size: clamp(2.7rem, 13vw, 4rem); }
+	.beginner-tutorial-hero { padding: 32px 0; }
+	.beginner-tutorial-hero h1 { font-size: clamp(2.25rem, 10vw, 4rem); overflow-wrap: anywhere; }
 	.beginner-tutorial-intro { font-size: 1rem; }
+	.beginner-tutorial-layout { gap: 24px; padding-top: 24px; }
+	.beginner-tutorial-content { overflow-wrap: anywhere; }
 	.beginner-tutorial-controls { display: block; }
 	.beginner-tutorial-controls div { margin-top: 12px; }
 	.beginner-chapter-toggle { grid-template-columns: 36px minmax(0, 1fr) 16px; gap: 10px; padding: 14px 12px; }

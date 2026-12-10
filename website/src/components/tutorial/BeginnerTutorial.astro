@@ -173,7 +173,7 @@ const { title, intro } = Astro.props;
 			nav.append(item);
 		});
 
-		const knowledgeChecks = [...content.querySelectorAll('details')];
+		const knowledgeChecks = [...content.querySelectorAll('details:not(.beginner-workflow-description)')];
 		knowledgeChecks.forEach((details) => {
 			details.classList.add('beginner-knowledge-check');
 			const summary = details.querySelector('summary');

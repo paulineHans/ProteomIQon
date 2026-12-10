@@ -151,6 +151,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
   .legacy-content.prose { font-size: 1rem; line-height: 1.75; overflow-wrap: break-word; }
   .tool-legacy-content.prose { font-size: .96rem; }
+  .tool-legacy-content img[src*="/PSM."] { translate: none; }
   .prose :is(video, iframe) { max-width: 100%; }
   .prose pre { max-width: 100%; overflow-x: auto; font-size: .85rem; line-height: 1.7; }
   .prose :not(pre) > code { overflow-wrap: anywhere; }
@@ -204,27 +205,28 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
   /* Each mobile row shows its own column labels. Native table roles and the
      visually hidden column headers preserve table navigation for screen readers. */
-  .legacy-content.prose .responsive-table {
+  :is(.legacy-content, .beginner-tutorial-content).prose table.responsive-table {
     display: block; width: 100%; min-width: 0; max-width: 100%; margin: 0;
   }
-  .responsive-table thead {
+  :is(.legacy-content, .beginner-tutorial-content).prose .responsive-table thead {
     position: absolute; width: 1px; height: 1px; overflow: hidden;
     clip-path: inset(50%); white-space: nowrap;
   }
-  .responsive-table tbody { display: block; }
-  .responsive-table tbody tr { display: grid; gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--line); }
-  .responsive-table tbody tr:first-child { padding-top: 0; }
-  .responsive-table tbody tr:last-child { border-bottom: 0; padding-bottom: 0; }
-  .legacy-content.prose .responsive-table td,
-  .legacy-content.prose .responsive-table td:first-child {
+  :is(.legacy-content, .beginner-tutorial-content).prose .responsive-table tbody { display: block; }
+  :is(.legacy-content, .beginner-tutorial-content).prose .responsive-table tbody tr { display: grid; gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  :is(.legacy-content, .beginner-tutorial-content).prose .responsive-table tbody tr:first-child { padding-top: 0; }
+  :is(.legacy-content, .beginner-tutorial-content).prose .responsive-table tbody tr:last-child { border-bottom: 0; padding-bottom: 0; }
+  :is(.legacy-content, .beginner-tutorial-content).prose .responsive-table td,
+  :is(.legacy-content, .beginner-tutorial-content).prose .responsive-table td:first-child {
     display: block; width: auto; padding: 0; border: 0;
     font-size: 1rem; line-height: 1.65; white-space: normal; overflow-wrap: anywhere;
   }
-  .responsive-table td::before {
+  :is(.legacy-content, .beginner-tutorial-content).prose .responsive-table td::before {
     content: attr(data-label); display: block; margin-bottom: 4px;
     color: var(--muted); font: 500 .7rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase;
   }
-  .responsive-table td:first-child { font-weight: 600; }
+  :is(.legacy-content, .beginner-tutorial-content).prose .responsive-table td:first-child { font-weight: 600; }
+  .beginner-tutorial-content .content-table-scroll:has(> table.responsive-table),
   .legacy-content .content-table-scroll,
   .tool-legacy-content .tool-io-table-scroll { overflow: visible; }
 }

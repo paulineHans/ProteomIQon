@@ -92,11 +92,7 @@
 
 .prose p > img:only-child {
 	display: block;
-	inline-size: auto;
-	max-inline-size: min(100%, 48rem);
-	max-block-size: min(36rem, 65svh);
 	margin: 0 auto;
-	object-fit: contain;
 }
 
 .copy-command-block {

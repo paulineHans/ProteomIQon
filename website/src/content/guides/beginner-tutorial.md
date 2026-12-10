@@ -5,12 +5,10 @@ intro: "Understanding the ProteomIQon Pipeline"
 description: "A guided introduction to peptide identification, statistical validation, peptide ion quantification, and protein inference with ProteomIQon."
 order: 2
 ---
-**Author** Pauline Hans, Caroline Ott
-**Level:** Beginner  
-
-**Core tools:** [MzMLToMzLite](../tools/mzml-to-mzlite.md) · [PeptideDB](../tools/peptide-db.md) · [PeptideSpectrumMatching](../tools/peptide-spectrum-matching.md) · [PSMStatistics](../tools/psm-statistics.md) · [PSMBasedQuantification](../tools/psm-based-quantification.md) · [ProteinInference](../tools/protein-inference.md) · [LabeledProteinQuantification](../tools/labeled-protein-quantification.md) · [RatioLFQ](../tools/ratio-lfq.md) 
-
-**Optional preparation:** ProteoWizard MSConvert
+- **Authors:** Pauline Hans, Caroline Ott
+- **Level:** Beginner
+- **Core tools:** [MzMLToMzLite](../tools/mzml-to-mzlite.md) · [PeptideDB](../tools/peptide-db.md) · [PeptideSpectrumMatching](../tools/peptide-spectrum-matching.md) · [PSMStatistics](../tools/psm-statistics.md) · [PSMBasedQuantification](../tools/psm-based-quantification.md) · [ProteinInference](../tools/protein-inference.md) · [LabeledProteinQuantification](../tools/labeled-protein-quantification.md) · [RatioLFQ](../tools/ratio-lfq.md)
+- **Optional preparation:** ProteoWizard MSConvert
 
 ## What will you learn?
 
@@ -58,7 +56,20 @@ The workflow begins with **two different sources of information**: experimentall
 
 Throughout the tutorial, we will follow one biological question: how does limited iron availability affect the protein abundance of *Chlamydomonas reinhardtii*? Each tool provides a different part of the evidence needed to address this question, from identifying peptides to comparing protein-level quantities.
 
-![workflow](../../../public/images/ProteomIQon_Beginner_Workflow_clean.svg)
+![ProteomIQon workflow from spectra and reference sequences to comparable protein intensities](../../../public/images/ProteomIQon_Beginner_Workflow_clean.svg)
+
+[Open the full-size workflow diagram](../../images/ProteomIQon_Beginner_Workflow_clean.svg)
+
+<details class="beginner-workflow-description">
+<summary>Read the workflow as text</summary>
+
+1. **Prepare the inputs.** MzMLToMzLite converts `sample.mzML` into `sample.mzlite`. PeptideDB turns the Chlamydomonas FASTA into `Chlamy.db`.
+2. **Identify and validate peptides.** PeptideSpectrumMatching uses both inputs to create `sample.psm`. PSMStatistics validates the matches and produces `sample.qpsm`.
+3. **Quantify ions and infer proteins.** PSMBasedQuantification uses the converted spectra, validated matches, and reference database to quantify peptide ions in `sample.quant`. ProteinInference uses the validated matches and reference database to infer protein groups in `sample.prot`.
+4. **Combine the evidence.** JoinQuantPepIonsWithProteins combines peptide-ion quantities and protein groups into `sample.quantAndProt`.
+5. **Compare protein intensities.** LabeledProteinQuantification produces protein-level ratios in `LabeledQuant.txt`. RatioLFQ converts the ratios into comparable protein intensities in `LabeledQuant_LFQ.txt`.
+
+</details>
 
 Two distinctions are important from the beginning:
 
