@@ -31,7 +31,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 body::selection { color: var(--surface); background: var(--red); }
 a { color: inherit; }
 button, input { font: inherit; }
-.site-shell { min-height: 100vh; overflow: hidden; }
+.site-shell { min-height: 100vh; overflow-x: clip; }
 .site-header, .site-footer, .site-shell > main { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
 html:has(.home-main) { scrollbar-gutter: stable both-edges; }
 .site-shell:has(> .home-main) { display: flex; flex-direction: column; min-height: 100dvh; }

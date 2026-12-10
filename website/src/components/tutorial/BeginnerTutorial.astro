@@ -29,7 +29,7 @@ const { title, intro } = Astro.props;
 				<strong data-tutorial-progress>0%</strong>
 			</div>
 			<div class="beginner-tutorial-progress" aria-hidden="true"><span data-tutorial-progress-bar></span></div>
-			<details class="beginner-tutorial-toc" open>
+			<details class="beginner-tutorial-toc">
 				<summary>On this page</summary>
 				<nav aria-label="Tutorial chapters">
 					<ol data-tutorial-nav></ol>
@@ -60,9 +60,16 @@ const { title, intro } = Astro.props;
 
 		const content = root.querySelector('[data-tutorial-content]');
 		const nav = root.querySelector('[data-tutorial-nav]');
+		const sidebar = root.querySelector('.beginner-tutorial-sidebar');
+		const toc = root.querySelector('.beginner-tutorial-toc');
 		const progressLabel = root.querySelector('[data-tutorial-progress]');
 		const progressBar = root.querySelector('[data-tutorial-progress-bar]');
-		if (!content || !nav) return;
+		if (!content || !nav || !sidebar || !toc) return;
+
+		const stackedLayout = window.matchMedia('(max-width: 900px)');
+		const syncToc = () => { toc.open = !stackedLayout.matches; };
+		syncToc();
+		stackedLayout.addEventListener('change', syncToc);
 
 		const slugify = (value) => value
 			.toLowerCase()
@@ -197,7 +204,22 @@ const { title, intro } = Astro.props;
 				if (record) setExpanded(record, true);
 			}
 			if (updateUrl && target.id) history.replaceState(null, '', `#${target.id}`);
-			requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+			if (stackedLayout.matches) {
+				if (toc.open && toc.contains(document.activeElement)) {
+					toc.querySelector('summary')?.focus({ preventScroll: true });
+				}
+				toc.open = false;
+			}
+			requestAnimationFrame(() => {
+				const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+				if (stackedLayout.matches) {
+					const stickyTop = parseFloat(getComputedStyle(sidebar).top);
+					const offset = stickyTop + sidebar.offsetHeight + 12;
+					window.scrollBy({ top: target.getBoundingClientRect().top - offset, behavior });
+				} else {
+					target.scrollIntoView({ behavior, block: 'start' });
+				}
+			});
 		}
 
 		function setActiveChapter() {

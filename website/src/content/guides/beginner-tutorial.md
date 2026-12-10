@@ -12,7 +12,7 @@ order: 2
 
 ## What will you learn?
 
-Mass spectrometry provides detailed measurements of ions detected in a biological sample. However, a mass spectrum does not directly reveal which peptide produced a signal, how abundant that peptide was, or which protein it originated from. These questions are addressed through computational analysis and trying to be resolved by ProteomIQon.
+Mass spectrometry provides detailed measurements of ions detected in a biological sample. However, a mass spectrum does not directly reveal which peptide produced a signal, how abundant that peptide was, or which protein it originated from. ProteomIQon uses computational analysis to help answer these questions.
 
 [ProteomIQon](https://csbiology.github.io/ProteomIQon/) provides a series of tools that transform mass spectrometry data into interpretable peptide and protein results. This tutorial introduces the **core steps of a computational analysis of a DDA workflow**, explains how the individual tools are connected, and shows how to interpret their principal output files.
 
@@ -32,7 +32,7 @@ By the end of this guide, you should be able to:
 
 ## 1. What is ProteomIQon?
 
-ProteomIQon is an open-source collection of command-line tools for the analysis of mass-spectrometry-based proteomics data. Rather than combining every analysis step in a single application, ProteomIQon divides the workflow into specialized tools. Each tool processes defined inputs and produces an output that can be used by another tool.
+ProteomIQon is an open-source collection of command-line tools for the analysis of mass-spectrometry-based proteomics data. Rather than combining every analysis step in a single application, ProteomIQon divides the workflow into specialised tools. Each tool processes defined inputs and produces an output that can be used by another tool.
 
 This modular structure allows different parts of a proteomics analysis to be examined independently. For example, peptide identification can be evaluated before peptide ion quantities are calculated. It also makes the relationship between processing steps and their results more transparent.
 
@@ -40,15 +40,15 @@ In this tutorial, we focus on nine tools:
 
 | Tool | Main purpose |
 | --- | --- |
-| **MzMLToMzLite** | Prepares measured mass spectra for efficient downstream processing aswell as an easy acces to the ms-data. |
+| **MzMLToMzLite** | Prepares measured mass spectra for efficient downstream processing as well as providing easy access to the mass spectrometry data. |
 | **PeptideDB** | Generates a theoretical peptide database from a reference proteome. |
 | **PeptideSpectrumMatching** (PSM) | Matches measured MS/MS spectra to candidate peptide sequences. |
 | **PSMStatistics** | Evaluates the confidence of peptide–spectrum matches. |
 | **PSMBasedQuantification** | Estimates the abundance of identified peptide ions. |
 | **ProteinInference** | Determines which proteins or protein groups are supported by the identified peptides. |
-| **JoinQuantPepIonsWithProteins** | Combines the Peptide Quantification and the Protein Identification, to analyse with Protein belongs to which identified peptide sequence |
-| **LabeledProteinQuantification** | LabeledProteinQuantification combines the light and heavy peptide intensities and calculates a light-to-heavy ratio for each protein group and run.|
-| **RatioLFQ** | A labeled experiment gives one light-to-heavy ratio per protein and run. RatioLFQ uses the shared heavy reference to convert these ratios into one comparable intensity per protein and run. |
+| **JoinQuantPepIonsWithProteins** | Combines peptide quantification and protein identification results to link identified peptide sequences to their corresponding protein groups. |
+| **LabeledProteinQuantification** | Combines light and heavy peptide intensities to calculate a light-to-heavy ratio for each protein group and run. |
+| **RatioLFQ** | A labelled experiment gives one light-to-heavy ratio per protein and run. RatioLFQ uses the shared heavy reference to convert these ratios into one comparable intensity per protein and run. |
 
 ### How the tools are connected
 
@@ -93,7 +93,7 @@ Two distinctions are important from the beginning:
 
 ## 2. Example dataset and experimental context
 
- Imagine you are in the lab investigating how the green alga *Chlamydomonas reinhardtii* responds to iron deficiency. You suspect that limited iron availability affects the abundance of proteins involved in photosynthesis and cellular metabolism. To investigate this hypothesis, you establish two experimental conditions: an iron-replete control and an iron-deficient condition. But how can you measure changes in protein abundance between these conditions? One approach is to combine mass spectrometry-based proteomics with metabolic labeling. For this purpose, cells are grown in media containing different nitrogen isotopes: the naturally abundant light isotope 14N or the heavier stable isotope 15N. During growth, nitrogen is incorporated into amino acids and subsequently into proteins. As a result, peptides originating from the two conditions differ in mass while retaining the same amino acid sequence. Each replacement of a 14N atom with a 15N atom introduces a mass increase of approximately 0.997 Da. The total mass shift therefore depends on the number of nitrogen atoms within a peptide. After combining and processing the samples, the resulting peptides are analyzed by liquid chromatography coupled to tandem mass spectrometry (LC-MS/MS). Their mass differences allow the corresponding light and heavy peptide signals to be distinguished, while their signal intensities provide information about their relative abundances. However, the resulting mass spectrometry data do not directly provide protein identities or protein abundance ratios. These must be determined through computational data analysis. (Höhner R, et al,  The metabolic status drives acclimation of iron deficiency responses in *Chlamydomonas reinhardtii* as revealed by proteomics based hierarchical clustering and reverse genetics.) This is where **ProteomIQon** comes into play.
+Imagine you are in the lab investigating how the green alga *Chlamydomonas reinhardtii* responds to iron deficiency. You suspect that limited iron availability affects the abundance of proteins involved in photosynthesis and cellular metabolism. To investigate this hypothesis, you establish two experimental conditions: an iron-replete control and an iron-deficient condition. But how can you measure changes in protein abundance between these conditions? One approach is to combine mass spectrometry-based proteomics with metabolic labelling. For this purpose, cells are grown in media containing different nitrogen isotopes: the naturally abundant light isotope 14N or the heavier stable isotope 15N. During growth, nitrogen is incorporated into amino acids and subsequently into proteins. As a result, peptides originating from the two conditions differ in mass while retaining the same amino acid sequence. Each replacement of a 14N atom with a 15N atom introduces a mass increase of approximately 0.997 Da. The total mass shift therefore depends on the number of nitrogen atoms within a peptide. After combining and processing the samples, the resulting peptides are analysed by liquid chromatography coupled to tandem mass spectrometry (LC-MS/MS). Their mass differences allow the corresponding light and heavy peptide signals to be distinguished, while their signal intensities provide information about their relative abundances. However, the resulting mass spectrometry data do not directly provide protein identities or protein abundance ratios. These must be determined through computational data analysis (Höhner et al., 2013). This is where **ProteomIQon** comes into play.
 
 A prepared dataset containing both input data and example ProteomIQon results is available on [Zenodo](https://zenodo.org/records/22918096). The more comprehensive experimental project containing the underlying data used in this tutorial is described in the [RatioLFQ repository on PlantDataHub](https://git.nfdi4plants.org/caroott/RatioLFQ).
 
@@ -121,7 +121,7 @@ In our biological example, MS2 evidence helps identify peptides from proteins in
 
 ![tic](../../../public/images/mass-spectrum.svg)
 
-This picture shows a Total Ion Chromatogram (TIC), which gives information about all detected signals in one complete run. On the x-axis you see the Retention Time (RT) and on the y-axis you see the total signal of all detected ions in a given scan, normalized to the strongest total signal(Steven R. Shuken, An Introduction to Mass Spectrometry-Based Proteomics).
+This picture shows a Total Ion Chromatogram (TIC), which gives information about all detected signals in one complete run. The x-axis shows retention time (RT), and the y-axis shows the total signal from all ions detected in each scan, normalised to the strongest total signal (Steven R. Shuken, An Introduction to Mass Spectrometry-Based Proteomics).
 
 ---
 
@@ -139,7 +139,7 @@ MSConvert is not a ProteomIQon analysis tool, but it can prepare the input forma
 
 The first core ProteomIQon tool is [MzMLToMzLite](https://csbiology.github.io/ProteomIQon/tools/MzMLToMzLite.html).
 
-An mzML file contains spectra and their associated metadata. ProteomIQon converts these data into **mzLite**, a SQLite-based storage format designed to provide efficient access to individual spectra an its metadata. This matters because later tools repeatedly examine selected scans rather than simply reading the full dataset once.
+An mzML file contains spectra and their associated metadata. ProteomIQon converts these data into **mzLite**, a SQLite-based storage format designed to provide efficient access to individual spectra and their metadata. This matters because later tools repeatedly examine selected scans rather than simply reading the full dataset once.
 
 The conversion retains the relevant MS1 and MS2 information in a form that can be accessed efficiently. Depending on the parameters, MzMLToMzLite can also restrict the retention-time range or apply peak picking. The correct choice depends on the state of the input data and the experimental setup.
 
@@ -172,7 +172,7 @@ At this stage, we have not yet learned whether iron deficiency changes protein a
 
 Measured fragmentation spectra cannot be interpreted without possible peptide sequences to compare them against. ProteomIQon therefore needs a **theoretical search space** derived from the reference proteome.
 
-The [PeptideDB](https://csbiology.github.io/ProteomIQon/tools/PeptideDB.html) tool uses a proteome FASTA file to create a database of peptide sequences, peptide masses, modifications, and peptide-to-protein relationships. For our example, the  reference is a *C. reinhardtii* FASTA file, which contains the whole proteome.
+The [PeptideDB](https://csbiology.github.io/ProteomIQon/tools/PeptideDB.html) tool uses a proteome FASTA file to create a database of peptide sequences, peptide masses, modifications, and peptide-to-protein relationships. For our example, the reference is a *C. reinhardtii* FASTA file, which contains the whole proteome.
 
 ### 4.1 In silico digestion
 
@@ -194,14 +194,14 @@ The generated peptide database depends on the experiment and on the parameters u
 | `MinMissedCleavages` / `MaxMissedCleavages` | Permitted number of cleavage sites that were not cut | Broadens or restricts the theoretical peptide set. |
 | `FixedMods` | Modifications assumed to occur at all specified sites | Changes the theoretical masses of affected peptides. |
 | `VariableMods` | Modifications that may or may not be present | Adds possible modified forms to the search space. |
-| `IsotopicMod` | Isotopic labels represented in the database | Determines whether labeled peptide variants are included. |
+| `IsotopicMod` | Isotopic labels represented in the database | Determines whether labelled peptide variants are included. |
 | `ParseProteinIDRegexPattern` | Rule for extracting protein identifiers from FASTA headers | Influences how peptides are linked back to reference proteins. |
 
-For this example, the relevant digestion settings are **trypsin with zero to two missed cleavages**. The isotope modification list should be **15N**, because the example is a 15N-labeled search.
+For this example, the relevant digestion settings are **trypsin with zero to two missed cleavages**. For the 15N-labelled search, use `"IsotopicMod": [{"Case": "N15"}]` in the PeptideDB parameter file.
 
 This is particularly important for our biological question: the same peptide sequence may occur in both light and heavy forms. Including the appropriate isotope variants allows the search to account for their different masses rather than treating the heavy form as an unrelated peptide.
 
-*> **Important:** Default settings are not universally suitable. A peptide database should reflect the actual sample preparation and labeling strategy.*
+> **Important:** Default settings are not universally suitable. A peptide database should reflect the actual sample preparation and labelling strategy.
 
 Increasing the number of allowed missed cleavages, variable modifications, or isotope variants generally produces more theoretical candidates. This may increase computational effort and can affect the statistical difficulty of identifying peptides correctly.
 
@@ -254,7 +254,7 @@ The analysis can be understood as five stages:
 2. **Determine the precursor mass.** The measured mass-to-charge ratio (`m/z`) and charge state are used to estimate the peptide mass.
 3. **Find candidate peptides.** PeptideDB is searched for peptides whose theoretical masses fall within the permitted mass tolerance.
 4. **Compare fragmentation patterns.** Expected fragment ions are calculated for each candidate and compared with the observed MS/MS spectrum.
-5. **Score the candidates.** Numerical scores summarize how well each theoretical peptide explains the measured fragments.
+5. **Score the candidates.** Numerical scores summarise how well each theoretical peptide explains the measured fragments.
 
 The `LookUpPPM` parameter defines the precursor mass tolerance in parts per million (ppm). The documented default is **30 ppm**, meaning that candidates are retrieved within a defined relative mass window around the measured precursor mass.
 
@@ -267,7 +267,7 @@ Suppose a measured spectrum matches a peptide from a protein involved in photosy
 Even a well-scoring candidate can be an incorrect identification. The search therefore includes **target** and **decoy** peptide candidates.
 
 - **Target peptides** originate from the reference sequence search space.
-- **Decoy peptides** are artificially generated sequences used to characterize matches expected to be incorrect.
+- **Decoy peptides** are artificially generated sequences used to characterise matches expected to be incorrect.
 
 For this search, decoys are generated by reversing peptide sequences while generally keeping the C-terminal residue in place. Comparing target and decoy results provides a basis for the statistical assessment performed in the next step.
 
@@ -389,7 +389,7 @@ After statistical validation, ProteomIQon has evidence about **which peptides we
 
 ### 7.1 What is being quantified?
 
-A **peptide ion** is characterized by its peptide sequence, modification state, and charge state. The same amino acid sequence can therefore be represented by more than one peptide ion if its modification or charge differs.
+A **peptide ion** is characterised by its peptide sequence, modification state, and charge state. The same amino acid sequence can therefore be represented by more than one peptide ion if its modification or charge differs.
 
 This distinction matters because the instrument measures **ions**, and different ionic forms may produce different signals. The quantity reported at this stage is a peptide **ion** quantity rather than a protein-level abundance.
 
@@ -404,7 +404,7 @@ The **fitted chromatographic peak area** is reported as the peptide ion quantity
 
 This quantity is based on the signal observed over a retention-time interval. It is different from the **peak apex**, which refers only to the intensity at the maximum of the chromatographic peak.
 
-Returning to our iron-deficiency experiment, imagine that the light form of a peptide has a fitted peak area of 200,000 and its heavy counterpart has a fitted peak area of 100,000. The light-to-heavy ratio is 2. If light represents the iron-deficient sample and heavy the iron-replete control, this would suggest a higher relative abundance of that peptide in the iron-deficient condition, assuming comparable sample contributions and an appropriate normalization strategy. If heavy is a shared reference instead, the ratio must be compared with the corresponding ratio from the control run. These values are illustrative, not measurements from the tutorial dataset.
+Returning to our iron-deficiency experiment, imagine that the light form of a peptide has a fitted peak area of 200,000 and its heavy counterpart has a fitted peak area of 100,000. The light-to-heavy ratio is 2. If light represents the iron-deficient sample and heavy the iron-replete control, this would suggest a higher relative abundance of that peptide in the iron-deficient condition, assuming comparable sample contributions and an appropriate normalisation strategy. If heavy is a shared reference instead, the ratio must be compared with the corresponding ratio from the control run. These values are illustrative, not measurements from the tutorial dataset.
 
 ### 7.3 Parameters that influence quantification
 
@@ -412,14 +412,14 @@ Several settings determine which signal is extracted and how it is evaluated.
 
 | Parameter | Purpose |
 | --- | --- |
-| `PerformLabeledQuantification` | Defines whether only unlabeled peptide ions or labeled partner ions are considered. |
+| `PerformLabeledQuantification` | Defines whether only unlabelled peptide ions or labelled partner ions are considered. |
 | `XicExtraction.ScanTimeWindow` | Sets the retention-time region examined around identifications. |
 | `XicExtraction.MzWindow_Da` | Defines the mass-to-charge window used to extract the chromatogram. |
 | `XicExtraction.XicProcessing` | Controls chromatographic peak detection. |
 | `CentrePSMs`, `RequirePeakAtScanTime` | Control how identification times guide selection of the chromatographic peak. |
 | `BaseLineCorrection` | Controls optional background correction of the chromatographic signal. |
 
-For our **15N-labeled example**, quantification must be configured for labeled peptide ions using `PerformLabeledQuantification`. The corresponding light and heavy signals are extracted and quantified. The experimental design determines whether these represent two directly compared conditions or a biological sample and a shared reference.
+For our **15N-labelled example**, quantification must be configured for labelled peptide ions using `PerformLabeledQuantification`. The corresponding light and heavy signals are extracted and quantified. The experimental design determines whether these represent two directly compared conditions or a biological sample and a shared reference.
 
 ### 7.4 Interpreting the `.quant` file
 
@@ -429,8 +429,8 @@ The output table contains the peptide ion identity, information inherited from P
 | --- | --- |
 | `StringSequence`, `Charge` | Peptide sequence and charge state. |
 | `QValue`, `PEPValue` | Confidence measures associated with identification. |
-| `Quant_Light` | **Fitted peak-area quantity** of the unlabeled peptide ion. |
-| `Quant_Heavy` | Fitted peak-area quantity of the heavy-labeled peptide ion. |
+| `Quant_Light` | **Fitted peak-area quantity** of the unlabelled peptide ion. |
+| `Quant_Heavy` | Fitted peak-area quantity of the heavy-labelled peptide ion. |
 | `MeasuredApex_Light` | Intensity measured at the chromatographic peak maximum. |
 | `QuantMZ_Light` | Mass-to-charge value associated with the extracted light ion signal. |
 | `Params_Light` | Parameters describing the fitted peak. |
@@ -490,7 +490,7 @@ This distinction is biologically relevant when interpreting the response to iron
 
 ### 8.2 What information is in `.prot`?
 
-The output, `sample.prot`, summarizes inferred groups and their supporting peptide evidence.
+The output, `sample.prot`, summarises inferred groups and their supporting peptide evidence.
 
 | Column | Interpretation |
 | --- | --- |
@@ -577,10 +577,10 @@ The tools introduced above cover the core steps from measured spectra to peptide
 To calculate protein-level quantities, the peptide ion results must first be connected to the inferred protein groups:
 
 1. [JoinQuantPepIonsWithProteins](https://csbiology.github.io/ProteomIQon/tools/JoinQuantPepIonsWithProteins.html) combines `.quant` and `.prot` information into a `.quantAndProt` file.
-2. [LabeledProteinQuantification](https://csbiology.github.io/ProteomIQon/tools/LabeledProteinQuantification.html) uses the combined data to calculate light-to-heavy ratios for protein groups in labeled experiments.
-3. [RatioLFQ](https://csbiology.github.io/ProteomIQon/tools/RatioLFQ.html) can be used when multiple runs contain a shared heavy reference, converting protein-level ratios into comparable relative intensities across runs. This step is specific to the shared-reference design and is not required for every labeled experiment.
+2. [LabeledProteinQuantification](https://csbiology.github.io/ProteomIQon/tools/LabeledProteinQuantification.html) uses the combined data to calculate light-to-heavy ratios for protein groups in labelled experiments.
+3. [RatioLFQ](https://csbiology.github.io/ProteomIQon/tools/RatioLFQ.html) can be used when multiple runs contain a shared heavy reference, converting protein-level ratios into comparable relative intensities across runs. This step is specific to the shared-reference design and is not required for every labelled experiment.
 
-For example, if both iron-replete and iron-deficient samples are measured against the same heavy reference, their light-to-heavy ratios can be related across runs. A ratio of 0.5 in the control and 1.0 under iron deficiency would indicate an estimated twofold increase relative to the control, assuming comparable normalization and reliable measurements. These numbers are hypothetical.
+For example, if both iron-replete and iron-deficient samples are measured against the same heavy reference, their light-to-heavy ratios can be related across runs. A ratio of 0.5 in the control and 1.0 under iron deficiency would indicate an estimated twofold increase relative to the control, assuming comparable normalisation and reliable measurements. These numbers are hypothetical.
 
 To determine whether this change reflects a reproducible biological response, protein-level results must be compared across biological replicates using an appropriate statistical analysis. Identification FDR is not a test of differential protein abundance.
 
@@ -594,11 +594,11 @@ Examples include [QuantBasedAlignment](https://csbiology.github.io/ProteomIQon/t
 
 ### 10.3 Label-free experiments and ion mobility
 
-Our motivating example uses **15N labeling**. Alternatively, protein abundance can be compared between separately measured, unlabeled samples using label-free quantification. ProteomIQon supports this approach through [LabelFreeProteinQuantification](https://csbiology.github.io/ProteomIQon/tools/LabelFreeProteinQuantification.html).
+Our motivating example uses **15N labelling**. Alternatively, protein abundance can be compared between separately measured, unlabelled samples using label-free quantification. ProteomIQon supports this approach through [LabelFreeProteinQuantification](https://csbiology.github.io/ProteomIQon/tools/LabelFreeProteinQuantification.html).
 
-For a 15N workflow, the peptide search space must include the appropriate isotope variants, and quantification must be configured to evaluate the corresponding light and heavy signals. These settings must agree with the experimental design; otherwise the identified and quantified species may not correspond to the actual sample.
+For a 15N workflow, use the `N15` case in PeptideDB's `IsotopicMod` list to include the appropriate isotope variants in the peptide search space. Configure quantification to evaluate the corresponding light and heavy signals. These settings must match the experimental design so that the identified and quantified species correspond to the sample.
 
-ProteomIQon additionally provides tools for mass spectrometry experiments with ion mobility measurements, such as timsTOF-based workflows. The [official workflow overview](https://csbiology.github.io/ProteomIQon/) identifies the specialized tools used for these data.
+ProteomIQon additionally provides tools for mass spectrometry experiments with ion mobility measurements, such as timsTOF-based workflows. The [official workflow overview](https://csbiology.github.io/ProteomIQon/) identifies the specialised tools used for these data.
 
 ---
 
@@ -672,13 +672,13 @@ D. To generate a theoretical peptide database
 
 ### Question 5 — Choosing the next analysis
 
-**Which additional analysis is needed to obtain protein-level quantities after producing**_`.quant`_**and**_`.prot`_**files?**
+**Which additional analysis is needed to obtain protein-level quantities after producing `.quant` and `.prot` files?**
 
 <details>
 
 <summary>Show answer</summary>
 
-<p>The peptide ion quantities need to be linked to their inferred protein groups using JoinQuantPepIonsWithProteins. A subsequent tool, such as LabeledProteinQuantification for our labeled example, then estimates protein-group ratios. RatioLFQ can relate these ratios across runs when a shared heavy reference is used.</p>
+<p>The peptide ion quantities need to be linked to their inferred protein groups using JoinQuantPepIonsWithProteins. A subsequent tool, such as LabeledProteinQuantification for our labelled example, then estimates protein-group ratios. RatioLFQ can relate these ratios across runs when a shared heavy reference is used.</p>
 
 </details>
 
@@ -688,14 +688,14 @@ D. To generate a theoretical peptide database
 
 <details>
 <summary>Show answer</summary>
-<p><strong>No.</strong> The estimated difference supports the hypothesis, but its reproducibility must be assessed across biological replicates with appropriate normalization and statistical analysis. The identity and biological function of the protein group also need to be considered before drawing conclusions about photosynthesis or cellular metabolism.</p>
+<p><strong>No.</strong> The estimated difference supports the hypothesis, but its reproducibility must be assessed across biological replicates with appropriate normalisation and statistical analysis. The identity and biological function of the protein group also need to be considered before drawing conclusions about photosynthesis or cellular metabolism.</p>
 </details>
 
 ---
 
 ## 12. Conclusion
 
-ProteomIQon connects several analytical tasks that are necessary to interpret proteomics mass spectrometry data. In the labeled DDA workflow introduced here, measured spectra are prepared in mzLite format, theoretical peptides are generated from reference protein sequences, and MS/MS spectra are matched to candidate peptide sequences. Statistical validation then evaluates the confidence of these matches.
+ProteomIQon connects several analytical tasks that are necessary to interpret proteomics mass spectrometry data. In the labelled DDA workflow introduced here, measured spectra are prepared in mzLite format, theoretical peptides are generated from reference protein sequences, and MS/MS spectra are matched to candidate peptide sequences. Statistical validation then evaluates the confidence of these matches.
 
 The resulting identifications support two related but distinct analyses. **PSMBasedQuantification** estimates peptide ion abundance from fitted MS1 chromatographic peak areas, while **ProteinInference** determines which protein groups are supported by the identified peptides. Together, these results provide the foundation for further protein-level quantification and comparisons across samples.
 
